@@ -64,7 +64,7 @@ export const ActivityLog = () => {
       change: '+12.3%',
       icon: Heart,
       color: 'text-pink-600',
-      bgColor: 'bg-pink-50'
+      bgColor: 'bg-pink-100'
     },
     {
       feature: 'Peer Forum',
@@ -299,7 +299,7 @@ export const ActivityLog = () => {
                     activity.type === 'chat' ? 'bg-blue-500' :
                     activity.type === 'resource' ? 'bg-green-500' :
                     activity.type === 'forum' ? 'bg-purple-500' :
-                    activity.type === 'mood' ? 'bg-pink-500' : 'bg-orange-500'
+                    activity.type === 'mood' ? 'bg-pink-500' : 'bg-gray-500'
                   }`}></div>
                   <div className="flex-1">
                     <div className="flex items-center justify-between mb-1">

@@ -286,7 +286,7 @@ export const AdminDashboard = () => {
                           <div 
                             className={`h-2 rounded-full transition-all duration-500 ${
                               metric.percentage >= 70 ? 'bg-green-500' :
-                              metric.percentage >= 50 ? 'bg-yellow-500' : 'bg-red-500'
+                              metric.percentage >= 50 ? 'bg-gray-500' : 'bg-red-500'
                             }`}
                             style={{ width: `${metric.percentage}%` }}
                           ></div>
@@ -434,7 +434,7 @@ export const AdminDashboard = () => {
                           <div className="font-semibold text-green-700">42%</div>
                           <div className="text-xs text-green-600">Good</div>
                         </div>
-                        <div className="p-2 bg-yellow-50 rounded">
+                        <div className="p-2 bg-gray-50 rounded">
                           <div className="font-semibold text-yellow-700">35%</div>
                           <div className="text-xs text-yellow-600">Fair</div>
                         </div>

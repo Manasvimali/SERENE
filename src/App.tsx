@@ -9,6 +9,7 @@ import Dashboard from "./pages/Dashboard";
 import Forum from "./pages/Forum";
 import AdminDashboard from "./pages/AdminDashboard";
 import Assessment from "./pages/Assessment";
+import Chat from "./pages/Chat";
 import NotFound from "./pages/NotFound";
 import { MainLayout } from "./components/MainLayout";
 import { AuthGuard } from "./components/AuthGuard";
@@ -28,7 +29,7 @@ const App = () => (
             <Route path="/" element={<MainLayout />} />
             <Route path="/dashboard" element={<MainLayout />} />
             <Route path="/forum" element={<MainLayout />} />
-            <Route path="/relaxation" element={<MainLayout />} />
+            <Route path="/relaxation-hub" element={<MainLayout />} />
             <Route path="/calendar" element={<MainLayout />} />
             <Route path="/admin" element={
               <AuthGuard>
@@ -59,6 +60,7 @@ const App = () => (
             <Route path="/student-dashboard" element={<MainLayout />} />
             <Route path="/profile" element={<MainLayout />} />
             <Route path="/settings" element={<MainLayout />} />
+            <Route path="/chat" element={<Chat />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

@@ -166,14 +166,14 @@ export const DashboardQuestionnaires = () => {
     switch (questionnaireId) {
       case 'phq9':
         if (totalScore <= 4) return { score: totalScore, level: 'Minimal', color: 'bg-green-500', description: 'Minimal depression' };
-        if (totalScore <= 9) return { score: totalScore, level: 'Mild', color: 'bg-yellow-500', description: 'Mild depression' };
+        if (totalScore <= 9) return { score: totalScore, level: 'Mild', color: 'bg-gray-500', description: 'Mild depression' };
         if (totalScore <= 14) return { score: totalScore, level: 'Moderate', color: 'bg-orange-500', description: 'Moderate depression' };
         if (totalScore <= 19) return { score: totalScore, level: 'Moderately Severe', color: 'bg-red-500', description: 'Moderately severe depression' };
         return { score: totalScore, level: 'Severe', color: 'bg-red-600', description: 'Severe depression' };
       
       case 'gad7':
         if (totalScore <= 4) return { score: totalScore, level: 'Minimal', color: 'bg-green-500', description: 'Minimal anxiety' };
-        if (totalScore <= 9) return { score: totalScore, level: 'Mild', color: 'bg-yellow-500', description: 'Mild anxiety' };
+        if (totalScore <= 9) return { score: totalScore, level: 'Mild', color: 'bg-gray-500', description: 'Mild anxiety' };
         if (totalScore <= 14) return { score: totalScore, level: 'Moderate', color: 'bg-orange-500', description: 'Moderate anxiety' };
         return { score: totalScore, level: 'Severe', color: 'bg-red-500', description: 'Severe anxiety' };
       
@@ -185,13 +185,13 @@ export const DashboardQuestionnaires = () => {
       case 'dass21':
         // Simplified scoring for demo
         if (totalScore <= 14) return { score: totalScore, level: 'Normal', color: 'bg-green-500', description: 'Normal range' };
-        if (totalScore <= 28) return { score: totalScore, level: 'Mild', color: 'bg-yellow-500', description: 'Mild symptoms' };
+        if (totalScore <= 28) return { score: totalScore, level: 'Mild', color: 'bg-gray-500', description: 'Mild symptoms' };
         if (totalScore <= 42) return { score: totalScore, level: 'Moderate', color: 'bg-orange-500', description: 'Moderate symptoms' };
         return { score: totalScore, level: 'Severe', color: 'bg-red-500', description: 'Severe symptoms' };
       
       case 'sas':
         if (totalScore <= 44) return { score: totalScore, level: 'Normal', color: 'bg-green-500', description: 'Normal range' };
-        if (totalScore <= 59) return { score: totalScore, level: 'Mild-Moderate', color: 'bg-yellow-500', description: 'Mild-moderate anxiety' };
+        if (totalScore <= 59) return { score: totalScore, level: 'Mild-Moderate', color: 'bg-gray-500', description: 'Mild-moderate anxiety' };
         if (totalScore <= 74) return { score: totalScore, level: 'Marked-Severe', color: 'bg-orange-500', description: 'Marked-severe anxiety' };
         return { score: totalScore, level: 'Severe', color: 'bg-red-500', description: 'Severe anxiety' };
       
@@ -276,7 +276,7 @@ export const DashboardQuestionnaires = () => {
             Question {currentAnswers.filter(a => a > 0).length + 1} of {questions.length}
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-6 max-h-[60vh] overflow-y-auto dashboard-scroll">
+        <CardContent className="space-y-6">
           {questions.map((question, index) => (
             <div key={index} className="space-y-3">
               <Label className="text-sm font-medium text-foreground">
@@ -327,11 +327,11 @@ export const DashboardQuestionnaires = () => {
   };
 
   return (
-    <div className="p-4 md:p-6 space-y-6 max-w-6xl mx-auto max-h-[80vh] overflow-y-auto dashboard-scroll">
+    <div className="p-4 md:p-6 space-y-6 h-full">
       {/* Header */}
       <div className="space-y-2">
         <h1 className="text-2xl md:text-3xl font-bold text-primary">
-          Mental Health Dashboard 🌱
+          Wellness Dashboard 🌱
         </h1>
         <p className="text-muted-foreground">
           Complete all questionnaires for a wellness badge!

@@ -97,7 +97,7 @@ export const Forum = () => {
     { name: 'Study Groups', posts: 67, color: 'bg-green-50 text-green-600' },
     { name: 'Self Care', posts: 156, color: 'bg-purple-50 text-purple-600' },
     { name: 'Sleep & Wellness', posts: 78, color: 'bg-indigo-50 text-indigo-600' },
-    { name: 'Positive Sharing', posts: 203, color: 'bg-yellow-50 text-yellow-600' }
+    { name: 'Positive Sharing', posts: 203, color: 'bg-gray-50 text-gray-600' }
   ];
 
   const trendingTopics = [
@@ -183,8 +183,8 @@ export const Forum = () => {
   };
 
   return (
-    <div className="h-screen bg-background text-foreground flex flex-col">
-      <div className="flex-1 overflow-y-auto p-6 space-y-6">
+    <div className="bg-background text-foreground flex flex-col h-full">
+      <div className="flex-1 p-6 space-y-6">
         {/* Header */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">

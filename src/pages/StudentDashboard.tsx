@@ -76,10 +76,10 @@ export const StudentDashboard = () => {
   ];
 
   return (
-    <div className="h-screen bg-background text-foreground flex flex-col">
-      <div className="flex-1 flex overflow-hidden">
+    <div className="bg-background text-foreground flex flex-col">
+      <div className="flex-1 flex">
         {/* Left Side - Scrollable Content */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-6">
+        <div className="flex-1 p-6 space-y-6">
 
         {/* Wellness Analytics Section */}
         <div className="space-y-4">

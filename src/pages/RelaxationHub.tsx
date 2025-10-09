@@ -144,7 +144,7 @@ export const RelaxationHub = () => {
   };
 
   return (
-    <div className="p-4 md:p-6 space-y-6 max-w-6xl mx-auto max-h-[80vh] overflow-y-auto dashboard-scroll">
+    <div className="p-4 md:p-6 space-y-6">
       {/* Header */}
       <div className="space-y-2">
         <h1 className="text-2xl md:text-3xl font-bold text-primary">

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Bell, User, ToggleLeft, ToggleRight, Sun, Moon, Search, Settings } from 'lucide-react';
+import { Bell, User, Sun, Moon, Search, GraduationCap, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useAuth } from '@/contexts/AuthContext';
@@ -11,13 +11,34 @@ export const Header: React.FC = () => {
   const [isDark, setIsDark] = useState<boolean>(document.documentElement.classList.contains('dark'));
   const { user, logout, isAuthenticated } = useAuth();
 
+  // Load mode from localStorage
+  useEffect(() => {
+    const savedMode = localStorage.getItem('app-mode');
+    if (savedMode) {
+      setIsStudentMode(savedMode === 'student');
+    }
+  }, []);
+
+  // Save mode to localStorage
+  useEffect(() => {
+    localStorage.setItem('app-mode', isStudentMode ? 'student' : 'admin');
+  }, [isStudentMode]);
+
+  const toggleMode = () => {
+    const newMode = !isStudentMode;
+    console.log('Toggling mode to:', newMode ? 'Student' : 'Admin');
+    setIsStudentMode(newMode);
+    // Dispatch custom event to notify MainLayout
+    window.dispatchEvent(new CustomEvent('modeChanged', { 
+      detail: { isStudentMode: newMode } 
+    }));
+  };
+
   const handleLogout = () => {
     logout();
   };
 
-  const toggleMode = () => {
-    setIsStudentMode(!isStudentMode);
-  };
+  // Removed header mode toggle per layout update
 
   useEffect(() => {
     const stored = localStorage.getItem('theme');
@@ -51,6 +72,29 @@ export const Header: React.FC = () => {
           </div>
 
           <div className="flex items-center space-x-2 md:space-x-4">
+            {/* Student/Admin Mode Toggle */}
+            <Button
+              onClick={toggleMode}
+              variant="outline"
+              className={`flex items-center space-x-2 px-3 py-2 rounded-lg transition-colors ${
+                isStudentMode 
+                  ? 'bg-teal-600 hover:bg-teal-700 text-white border-teal-600' 
+                  : 'bg-gray-600 hover:bg-gray-700 text-white border-gray-600'
+              }`}
+            >
+              {isStudentMode ? (
+                <>
+                  <GraduationCap className="h-4 w-4" />
+                  <span className="hidden sm:inline">Student</span>
+                </>
+              ) : (
+                <>
+                  <Shield className="h-4 w-4" />
+                  <span className="hidden sm:inline">Admin</span>
+                </>
+              )}
+            </Button>
+
             {/* Theme Toggle */}
             <Button
               variant="ghost"
@@ -69,29 +113,7 @@ export const Header: React.FC = () => {
               <div className="absolute -top-1 -right-1 w-2 h-2 md:w-3 md:h-3 bg-red-500 rounded-full"></div>
             </div>
 
-            {/* Settings Icon */}
-            <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-foreground h-8 w-8 md:h-10 md:w-10">
-              <Settings className="h-4 w-4 md:h-5 md:w-5" />
-            </Button>
-
-            {/* Toggle for Student and admin */}
-            <Button
-              variant="outline"
-              onClick={toggleMode}
-              className="flex items-center space-x-1 md:space-x-2 text-xs md:text-sm px-2 md:px-3"
-            >
-              {isStudentMode ? (
-                <>
-                  <ToggleLeft className="h-3 w-3 md:h-4 md:w-4" />
-                  <span className="hidden sm:inline">Student</span>
-                </>
-              ) : (
-                <>
-                  <ToggleRight className="h-3 w-3 md:h-4 md:w-4" />
-                  <span className="hidden sm:inline">Admin</span>
-                </>
-              )}
-            </Button>
+            {/* Removed extra Settings icon and header toggle */}
 
             {/* Profile Icon */}
             {isAuthenticated && user ? (

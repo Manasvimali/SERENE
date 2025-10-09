@@ -47,7 +47,7 @@ export const RiskDetection = () => {
       change: +3,
       trend: 'up',
       color: 'text-yellow-600',
-      bgColor: 'bg-yellow-50',
+      bgColor: 'bg-gray-50',
       icon: Users
     },
     {
@@ -309,7 +309,7 @@ export const RiskDetection = () => {
                       <span>{trend.social}</span>
                     </div>
                     <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div className="bg-yellow-500 h-2 rounded-full" style={{ width: `${(trend.social / 15) * 100}%` }}></div>
+                      <div className="bg-gray-500 h-2 rounded-full" style={{ width: `${(trend.social / 15) * 100}%` }}></div>
                     </div>
                   </div>
                   <div className="space-y-1">

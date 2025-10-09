@@ -25,9 +25,32 @@ interface MainLayoutProps {
 export const MainLayout = ({ children }: MainLayoutProps) => {
   const [sidebarWidth, setSidebarWidth] = useState(320);
   const [isResizing, setIsResizing] = useState(false);
+  const [isStudentMode, setIsStudentMode] = useState(true);
   const sidebarRef = useRef<HTMLDivElement>(null);
   const location = useLocation();
   const { user } = useAuth();
+
+  // Load mode from localStorage
+  useEffect(() => {
+    const savedMode = localStorage.getItem('app-mode');
+    if (savedMode) {
+      setIsStudentMode(savedMode === 'student');
+    }
+  }, []);
+
+  // Listen for mode changes from Header
+  useEffect(() => {
+    const handleModeChange = (event: CustomEvent) => {
+      console.log('MainLayout received mode change:', event.detail.isStudentMode ? 'Student' : 'Admin');
+      setIsStudentMode(event.detail.isStudentMode);
+    };
+
+    window.addEventListener('modeChanged', handleModeChange as EventListener);
+    
+    return () => {
+      window.removeEventListener('modeChanged', handleModeChange as EventListener);
+    };
+  }, []);
 
   // Handle sidebar resizing
   const handleMouseDown = (e: React.MouseEvent) => {
@@ -62,7 +85,15 @@ export const MainLayout = ({ children }: MainLayoutProps) => {
 
   // Function to render content based on current route and user role
   const renderContent = () => {
-    // If user is admin and on main page, show admin main page
+    console.log('Rendering content. isStudentMode:', isStudentMode);
+    
+    // If in admin mode, show admin main page
+    if (!isStudentMode) {
+      console.log('Rendering AdminMainPage');
+      return <AdminMainPage />;
+    }
+
+    // If user is admin and on main page, show admin main page (legacy)
     if (user?.role === 'admin' && (location.pathname === '/' || location.pathname === '/dashboard')) {
       return <AdminMainPage />;
     }
@@ -93,7 +124,7 @@ export const MainLayout = ({ children }: MainLayoutProps) => {
         return <StudentDashboard />; // Student Dashboard
       case '/forum':
         return <Forum />;
-      case '/relaxation':
+      case '/relaxation-hub':
         return <RelaxationHub />;
       case '/calendar':
         return <Calendar />;
@@ -109,11 +140,25 @@ export const MainLayout = ({ children }: MainLayoutProps) => {
     }
   };
 
+  // If in admin mode, render AdminMainPage with full control
+  if (!isStudentMode) {
+    return (
+      <div className="h-screen bg-background overflow-hidden">
+        {/* Header */}
+        <Header />
+        
+        {/* Admin Main Page - Full Height */}
+        <div className="h-[calc(100vh-4rem)]">
+          {renderContent()}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="flex h-screen bg-background overflow-hidden">
-      {/* Left Section - Resizable Sidebar */}
+      {/* Left Section - Resizable Sidebar (only show in student mode) */}
       <div className="relative flex-shrink-0">
-
         {/* Resizable Sidebar */}
         <div
           ref={sidebarRef}
@@ -136,7 +181,7 @@ export const MainLayout = ({ children }: MainLayoutProps) => {
         <Header />
         
         {/* Main Content Section - Allow scrolling for dashboard */}
-        <div className="flex-1 overflow-hidden">
+        <div className="flex-1 overflow-y-auto dashboard-scroll">
           {renderContent()}
         </div>
       </div>

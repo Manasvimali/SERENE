@@ -97,7 +97,7 @@ export const Resources = () => {
     { name: 'Anxiety Relief', count: 12, icon: Heart, color: 'bg-red-50 text-red-600' },
     { name: 'Focus & Clarity', count: 8, icon: Brain, color: 'bg-blue-50 text-blue-600' },
     { name: 'Sleep Support', count: 6, icon: Moon, color: 'bg-purple-50 text-purple-600' },
-    { name: 'Energy Boost', count: 10, icon: Zap, color: 'bg-yellow-50 text-yellow-600' }
+    { name: 'Energy Boost', count: 10, icon: Zap, color: 'bg-gray-50 text-gray-600' }
   ];
 
   const handlePlayPause = (sessionId: string) => {
