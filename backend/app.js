@@ -5,22 +5,43 @@ require('dotenv').config();
 
 const app = express();
 
-// CORS configuration: allow local dev and an optional FRONTEND_URL
+// CORS configuration: allow local dev and Netlify frontend
 const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:8080',
-  process.env.FRONTEND_URL, // e.g., https://your-site.netlify.app
+  'https://millenniumgems.netlify.app', // Your Netlify site
+  process.env.FRONTEND_URL, // Additional env override
 ].filter(Boolean);
 
 app.use(cors({
   origin(origin, callback) {
-    if (!origin) return callback(null, true);
-    if (allowedOrigins.includes(origin)) return callback(null, true);
-    // Relaxed default to avoid blocking during multi-origin previews; tighten if needed
+    console.log('CORS request from origin:', origin);
+    console.log('Allowed origins:', allowedOrigins);
+    
+    if (!origin) {
+      console.log('No origin header, allowing request');
+      return callback(null, true);
+    }
+    
+    if (allowedOrigins.includes(origin)) {
+      console.log('Origin allowed:', origin);
+      return callback(null, true);
+    }
+    
+    console.log('Origin not in allowed list, but allowing anyway');
     return callback(null, true);
   },
   credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
 }));
+
+// Handle preflight OPTIONS requests
+app.options('*', (req, res) => {
+  console.log('Handling OPTIONS preflight request');
+  res.status(200).end();
+});
+
 app.use(express.json());
 
 // Gemini API Configuration
