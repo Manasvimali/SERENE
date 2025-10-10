@@ -1,7 +1,13 @@
 import { ChatRequestSchema, ChatResponseSchema, type ChatRequest, type ChatResponse } from './api-schemas';
 
 // API Configuration
-const API_BASE_URL = 'http://localhost:5000';
+// Prefer env override; otherwise use localhost in dev and relative in prod
+const API_BASE_URL =
+  (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_API_URL)
+    ? import.meta.env.VITE_API_URL
+    : (typeof window !== 'undefined' && window.location.hostname === 'localhost'
+        ? 'http://localhost:5000'
+        : '');
 
 // Generic API error class
 export class ApiError extends Error {
