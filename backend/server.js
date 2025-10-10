@@ -3,8 +3,8 @@ const app = express();
 const mount = require('./app');
 const PORT = process.env.PORT || 5000;
 
-// Mount the reusable app under /api for local development
-app.use('/api', mount);
+// Mount the reusable app directly (it already has /api prefix)
+app.use('/', mount);
 
 // 404 handler for anything else in local dev
 app.use('*', (req, res) => {

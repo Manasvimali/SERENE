@@ -57,8 +57,8 @@ async function getAIResponse(message) {
   }
 }
 
-// Define routes WITHOUT the /api prefix (Vercel will host under /api)
-app.post('/chat', async (req, res) => {
+// Define routes WITH the /api prefix for Render deployment
+app.post('/api/chat', async (req, res) => {
   try {
     const { message, userId } = req.body;
 
@@ -84,7 +84,7 @@ app.post('/chat', async (req, res) => {
   }
 });
 
-app.get('/health', (req, res) => {
+app.get('/api/health', (req, res) => {
   const geminiStatus = {
     service: 'gemini',
     configured: !!GEMINI_API_KEY,
@@ -99,7 +99,7 @@ app.get('/health', (req, res) => {
   });
 });
 
-app.get('/chat/history/:userId', (req, res) => {
+app.get('/api/chat/history/:userId', (req, res) => {
   const { userId } = req.params;
   res.json({ userId, messages: [], createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
 });
